@@ -111,8 +111,9 @@
         <li>One address that takes records, and a token for each sender.</li>
         <li>A log that is only ever added to.</li>
         <li>A table with the latest state of every record, built from the log.</li>
+        <li>A screen: who sends, what runs on a server, and what happened there.</li>
       </ul>
-      <p class="status"><span>Early</span> Receives and keeps. The screen that reads it is next.</p>
+      <p class="status"><span>Early</span> Receives, keeps and shows what Beacon sent. Reading it with the forge is next.</p>
       <p class="more"><a href="https://github.com/halyard-fleet/halyard-cloud">halyard-cloud</a></p>
     </article>
   </div>
@@ -163,9 +164,9 @@
           <span class="arrow" aria-hidden="true">&#8594;</span>
           <span class="chip">Table</span>
           <span class="arrow" aria-hidden="true">&#8594;</span>
-          <span class="chip dashed">Screen</span>
+          <span class="chip">Screen</span>
         </p>
-        <p class="note">The receiver adds to the log and does nothing else. The table is built from the log, and can be built again.</p>
+        <p class="note">The receiver adds to the log and does nothing else. The table is built from the log, and can be built again. The screen only reads.</p>
       </div>
     </div>
 
@@ -182,7 +183,8 @@
           guess.
         </p>
         <p class="aside">
-          This is the design. Today Cloud receives and keeps; it does not read yet.
+          This is the design. Today Cloud shows what each Beacon sent; tying it to a work
+          item is not built yet.
         </p>
       </div>
       <div>
@@ -190,7 +192,7 @@
         <ul class="plain">
           <li><strong>Fleet</strong> opens no port and has nothing to log into. Every failure denies.</li>
           <li><strong>Beacon</strong> changes nothing on the server, opens no port, and cannot read a container's environment, logs or files.</li>
-          <li><strong>Cloud's</strong> receiver can only add to the log. A token sends as one sender and does nothing else.</li>
+          <li><strong>Cloud's</strong> receiver can only add to the log, and its screen can only read. A token sends as one sender and does nothing else.</li>
         </ul>
       </div>
     </div>
@@ -222,24 +224,28 @@ uv run halyard</code></pre>
     </li>
     <li>
       <h3>Cloud, where your servers can reach it</h3>
-      <p>Docker and make. It asks for three passwords first; its README says where they go.</p>
+      <p>Docker and make. It asks for its passwords first; its README says which, and where they go.</p>
 <pre><code>git clone https://github.com/halyard-fleet/halyard-cloud.git
 cd halyard-cloud
 make bootstrap-up</code></pre>
       <p>
         One command builds it, sets the database up and starts it, all in containers. The
         receiver is open to its own machine only: what stands in front of it for https is
-        yours to choose.
+        yours to choose. The screen is at <code>http://127.0.0.1:8766</code>, open to that
+        machine only too.
       </p>
     </li>
     <li>
       <h3>A sender for each Beacon</h3>
+      <p>In Cloud, make a sender for the server. A name is given to one sender only.</p>
+<pre><code>make sender kind=beacon name="a web server" file="$HOME/web-server.token"
+make status</code></pre>
       <p>
-        In Cloud, make a sender for the server. Its token is written to a file and shown
-        nowhere; that file goes to the server. <code>make status</code> then shows what each
-        sender has sent.
-        <a href="https://github.com/halyard-fleet/halyard-cloud#readme">Cloud's README</a>
-        has the command.
+        The token is written to that file and shown nowhere; the file goes to the server.
+        <code>make status</code> shows what each sender has sent, and names the ones that
+        have sent nothing yet.
+        <a href="https://github.com/halyard-fleet/halyard-cloud/blob/main/docs/tokens.md">Senders and their tokens</a>
+        has the rest.
       </p>
     </li>
     <li>
