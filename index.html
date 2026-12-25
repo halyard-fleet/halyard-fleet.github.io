@@ -96,7 +96,7 @@
         <li>A deployment, an exit, a restart, a failed health check: one record each.</li>
         <li>A version is tied to the commit it was built from.</li>
       </ul>
-      <p class="status"><span>Early</span> Follows a server and keeps its records there. The published version does not send them yet.</p>
+      <p class="status"><span>Early</span> Follows a server, keeps its records and sends them to Cloud through one way out.</p>
       <p class="more"><a href="https://github.com/halyard-fleet/halyard-beacon">halyard-beacon</a></p>
     </article>
 
@@ -148,6 +148,8 @@
           <span class="chip">Filter</span>
           <span class="arrow" aria-hidden="true">&#8594;</span>
           <span class="chip strong">Beacon</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+          <span class="chip">Way out</span>
         </p>
         <p class="note">Deployments, exits, restarts, health.</p>
       </div>
@@ -191,7 +193,7 @@
         <h3>What each part cannot do</h3>
         <ul class="plain">
           <li><strong>Fleet</strong> opens no port and has nothing to log into. Every failure denies.</li>
-          <li><strong>Beacon</strong> changes nothing on the server, opens no port, and cannot read a container's environment, logs or files.</li>
+          <li><strong>Beacon</strong> changes nothing on the server, opens no port, and cannot read a container's environment, logs or files. Its way out reaches Cloud's address and refuses every other.</li>
           <li><strong>Cloud's</strong> receiver can only add to the log, and its screen can only read. A token sends as one sender and does nothing else.</li>
         </ul>
       </div>
@@ -250,15 +252,21 @@ make status</code></pre>
     </li>
     <li>
       <h3>Beacon, on the server</h3>
-      <p>Docker with Compose. Write <code>/etc/halyard-beacon/beacon.yaml</code> first.</p>
+      <p>
+        Docker with Compose. Write <code>/etc/halyard-beacon/beacon.yaml</code> first, with
+        Cloud's address in it, and put the token's file in its place.
+      </p>
 <pre><code>git clone https://github.com/halyard-fleet/halyard-beacon.git
 cd halyard-beacon
 make up
-make doctor</code></pre>
+make doctor
+make wire</code></pre>
       <p>
         <code>doctor</code> says what state Beacon is in and what is missing.
+        <code>wire</code> tries the path to Cloud a step at a time and says where it stops.
         <a href="https://github.com/halyard-fleet/halyard-beacon/blob/main/docs/install.md">Its install document</a>
-        has the rest.
+        has the rest, the token's place included. Without a Cloud, Beacon keeps its records
+        on the server and nothing leaves it.
       </p>
     </li>
   </ol>
