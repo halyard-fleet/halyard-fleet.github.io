@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Halyard · Decelerate agents, accelerate delivery</title>
+  <meta name="description" content="Halyard is three open-source projects: Fleet runs your coding agents from your phone, Beacon says what reached a server, and Cloud reads the two together.">
+  <meta property="og:title" content="Halyard · Decelerate agents, accelerate delivery">
+  <meta property="og:description" content="Three open-source projects that follow a piece of work from the agent that builds it to the server it runs on.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://halyard-fleet.github.io/assets/halyard-fleet-logo-512.png">
+  <meta name="theme-color" content="#051D40">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#" aria-label="Halyard, to the top of the page">
+      <svg class="mark" viewBox="88 98 336 292" aria-hidden="true">
+        <path d="M152 116Q158.2 137.8 180 144Q158.2 150.2 152 172Q145.8 150.2 124 144Q145.8 137.8 152 116Z" fill="#F2B146"/>
+        <path d="M148 206C178 242 188 282 182 326C154 322 126 324 100 330C122 288 138 248 148 206Z" fill="#E26D38"/>
+        <path d="M236 154C276 202 286 260 278 320C246 315 214 316 192 322C214 266 228 210 236 154Z" fill="#3895A8"/>
+        <path d="M326 106C382 164 404 236 408 318C366 310 326 310 290 316C312 248 322 178 326 106Z" fill="#FAF4E8"/>
+        <path d="M96 354C192 338 318 338 416 354C394 374 336 382 256 382C176 382 118 374 96 354Z" fill="#F2B146"/>
+      </svg>
+      <span>Halyard</span>
+    </a>
+    <nav aria-label="On this page">
+      <a href="#parts">The parts</a>
+      <a href="#fits">How they fit</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/halyard-fleet">GitHub</a>
+    </nav>
+  </div>
+
+  <div class="wrap hero">
+    <div class="hero-text">
+    <h1>Decelerate agents,<br>accelerate delivery</h1>
+    <p class="lead">
+      Agents left to run at full speed jam on their own work: unreviewed changes, repeated
+      mistakes, wrong turns nobody caught. Halyard slows them down where a decision is
+      needed, so what they deliver arrives sooner.
+    </p>
+    <p class="lead">
+      It is three open-source projects. Fleet runs your coding agents from your phone.
+      Beacon says what reached a server. Cloud reads the two together.
+    </p>
+    <p class="actions">
+      <a class="button" href="#install">Install it</a>
+      <a class="button quiet" href="https://github.com/halyard-fleet">See the code</a>
+    </p>
+    </div>
+    <img class="hero-mark" src="assets/halyard-fleet-mark-dark.svg" alt="" width="360" height="360">
+  </div>
+</header>
+
+<main>
+
+<section id="parts" class="wrap">
+  <h2>The three parts</h2>
+  <p class="intro">
+    Each is a project of its own and is installed by itself. Fleet is complete without the
+    other two.
+  </p>
+
+  <div class="parts">
+    <article class="part fleet">
+      <p class="where">On your machine</p>
+      <h3>Halyard Fleet</h3>
+      <p>
+        Runs your coding agents from your phone, from approving one agent's commands to
+        running a team of them through your project's own workflow.
+      </p>
+      <ul>
+        <li>An agent's commands arrive as cards: allow or deny.</li>
+        <li>A navigator plans, a driver builds, a reviewer on another model reads.</li>
+        <li>Your project's tests and inspections run on the way.</li>
+      </ul>
+      <p class="status"><span>Released</span> Claude Code, Codex, opencode, ZCode and Antigravity, over Telegram.</p>
+      <p class="more"><a href="https://github.com/halyard-fleet/halyard-fleet">halyard-fleet</a></p>
+    </article>
+
+    <article class="part beacon">
+      <p class="where">On your server</p>
+      <h3>Halyard Beacon</h3>
+      <p>
+        Stands on a server and says what is running there, when that changed, and what
+        happened afterwards.
+      </p>
+      <ul>
+        <li>For projects deployed as containers.</li>
+        <li>A deployment, an exit, a restart, a failed health check: one record each.</li>
+        <li>A version is tied to the commit it was built from.</li>
+      </ul>
+      <p class="status"><span>Early</span> Follows a server and keeps its records there. The published version does not send them yet.</p>
+      <p class="more"><a href="https://github.com/halyard-fleet/halyard-beacon">halyard-beacon</a></p>
+    </article>
+
+    <article class="part cloud">
+      <p class="where">Where you keep it</p>
+      <h3>Halyard Cloud</h3>
+      <p>
+        Receives what Fleet and Beacon send and keeps it, to read how a piece of work was
+        built together with what became of it.
+      </p>
+      <ul>
+        <li>One address that takes records, and a token for each sender.</li>
+        <li>A log that is only ever added to.</li>
+        <li>A table with the latest state of every record, built from the log.</li>
+      </ul>
+      <p class="status"><span>Early</span> Receives and keeps. The screen that reads it is next.</p>
+      <p class="more"><a href="https://github.com/halyard-fleet/halyard-cloud">halyard-cloud</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="fits" class="band">
+  <div class="wrap">
+    <h2>How they fit</h2>
+    <p class="intro">
+      Fleet knows how a piece of work was built. Beacon knows what a server runs. Both send
+      what they recorded to Cloud, and nothing comes back the other way.
+    </p>
+
+    <div class="map" role="img" aria-label="Fleet on your machine and Beacon on your server each send records to Halyard Cloud.">
+      <div class="place fleet">
+        <p class="where">Your machine</p>
+        <p class="flow">
+          <span class="chip">Your agents</span>
+          <span class="arrow" aria-hidden="true">&#8596;</span>
+          <span class="chip strong">Fleet</span>
+          <span class="arrow" aria-hidden="true">&#8596;</span>
+          <span class="chip">Your phone</span>
+        </p>
+        <p class="note">Commands, approvals, hand-overs, tests, commits.</p>
+      </div>
+
+      <div class="place beacon">
+        <p class="where">Your server</p>
+        <p class="flow">
+          <span class="chip">Containers</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+          <span class="chip">Filter</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+          <span class="chip strong">Beacon</span>
+        </p>
+        <p class="note">Deployments, exits, restarts, health.</p>
+      </div>
+
+      <p class="send fleet-send"><span class="down" aria-hidden="true">&#8595;</span> records <em>planned</em></p>
+      <p class="send beacon-send"><span class="down" aria-hidden="true">&#8595;</span> records, over https, with its own token</p>
+
+      <div class="place cloud">
+        <p class="where">Halyard Cloud</p>
+        <p class="flow">
+          <span class="chip strong">Receiver</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+          <span class="chip">Log</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+          <span class="chip">Table</span>
+          <span class="arrow" aria-hidden="true">&#8594;</span>
+          <span class="chip dashed">Screen</span>
+        </p>
+        <p class="note">The receiver adds to the log and does nothing else. The table is built from the log, and can be built again.</p>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div>
+        <h3>The unit is a work item</h3>
+        <p>
+          Everything hangs on one task on your forge. What Fleet recorded carries it. A
+          commit's subject starts with it. A deployment reaches it through the commits
+          between the version that was running and the one that replaced it.
+        </p>
+        <p>
+          Work that names no work item is kept and shown as unattached. Cloud does not
+          guess.
+        </p>
+        <p class="aside">
+          This is the design. Today Cloud receives and keeps; it does not read yet.
+        </p>
+      </div>
+      <div>
+        <h3>What each part cannot do</h3>
+        <ul class="plain">
+          <li><strong>Fleet</strong> opens no port and has nothing to log into. Every failure denies.</li>
+          <li><strong>Beacon</strong> changes nothing on the server, opens no port, and cannot read a container's environment, logs or files.</li>
+          <li><strong>Cloud's</strong> receiver can only add to the log. A token sends as one sender and does nothing else.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="wrap">
+  <h2>Install</h2>
+  <p class="intro">
+    In this order. Stop after the first step and you have a working Fleet; the other two
+    are for seeing what became of the work on a server.
+  </p>
+
+  <ol class="steps">
+    <li>
+      <h3>Fleet, on your machine</h3>
+      <p>Python 3.12 or later, <a href="https://docs.astral.sh/uv/">uv</a>, and a Telegram bot.</p>
+<pre><code>git clone https://github.com/halyard-fleet/halyard-fleet.git
+cd halyard-fleet
+uv sync --extra dev
+uv run halyard init
+uv run halyard</code></pre>
+      <p>
+        <code>init</code> asks what you have, writes the configuration, wires your project
+        and checks it. Read
+        <a href="https://github.com/halyard-fleet/halyard-fleet/blob/main/docs/before-you-wire-it.md">Before you wire it in</a>
+        before you walk away from the machine.
+      </p>
+    </li>
+    <li>
+      <h3>Cloud, where your servers can reach it</h3>
+      <p>Docker and make. It asks for three passwords first; its README says where they go.</p>
+<pre><code>git clone https://github.com/halyard-fleet/halyard-cloud.git
+cd halyard-cloud
+make bootstrap-up</code></pre>
+      <p>
+        One command builds it, sets the database up and starts it, all in containers. The
+        receiver is open to its own machine only: what stands in front of it for https is
+        yours to choose.
+      </p>
+    </li>
+    <li>
+      <h3>A sender for each Beacon</h3>
+      <p>
+        In Cloud, make a sender for the server. Its token is written to a file and shown
+        nowhere; that file goes to the server. <code>make status</code> then shows what each
+        sender has sent.
+        <a href="https://github.com/halyard-fleet/halyard-cloud#readme">Cloud's README</a>
+        has the command.
+      </p>
+    </li>
+    <li>
+      <h3>Beacon, on the server</h3>
+      <p>Docker with Compose. Write <code>/etc/halyard-beacon/beacon.yaml</code> first.</p>
+<pre><code>git clone https://github.com/halyard-fleet/halyard-beacon.git
+cd halyard-beacon
+make up
+make doctor</code></pre>
+      <p>
+        <code>doctor</code> says what state Beacon is in and what is missing.
+        <a href="https://github.com/halyard-fleet/halyard-beacon/blob/main/docs/install.md">Its install document</a>
+        has the rest.
+      </p>
+    </li>
+  </ol>
+</section>
+
+<section id="examples" class="band">
+  <div class="wrap columns demo">
+    <div>
+      <h2>See it run</h2>
+      <p>
+        An agent wants to run a command. You see the command, the project and how risky it
+        is, and allow or deny it from your phone.
+      </p>
+      <p>
+        Fleet comes with samples that go from one agent to three agents with a guard, each
+        on a project small enough to read in a minute.
+      </p>
+      <p><a class="button" href="https://github.com/halyard-fleet/halyard-fleet/tree/main/samples">The samples</a></p>
+    </div>
+    <figure class="card-figure">
+      <div class="phone" role="img" aria-label="An approval card: the project, the tool, the risk and the command, with Allow and Deny under it.">
+        <p class="card-title">Approval needed</p>
+        <dl>
+          <dt>Project</dt><dd>shop</dd>
+          <dt>Tool</dt><dd>Bash</dd>
+          <dt>Risk</dt><dd><span class="risk">medium</span></dd>
+        </dl>
+        <pre><code>git push origin fix/42-login-redirect</code></pre>
+        <p class="card-buttons"><span class="allow">Allow</span><span class="deny">Deny</span></p>
+      </div>
+      <figcaption>An approval card, drawn for this page.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>
+    Halyard is open source.
+    <a href="https://github.com/halyard-fleet/halyard-fleet">Fleet</a> ·
+    <a href="https://github.com/halyard-fleet/halyard-beacon">Beacon</a> ·
+    <a href="https://github.com/halyard-fleet/halyard-cloud">Cloud</a>
+  </p>
+  <p class="motto">If a job is not easier with Halyard, Halyard does not do it.</p>
+</footer>
+
+</body>
+</html>
